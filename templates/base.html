@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROPERTY | Executive Compliance</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header><a class="brand" href="/">PROPERTY<span> / EXECUTIVE COMPLIANCE</span></a>{% if session.get('uid') %}<nav><a href="/dashboard">Dashboard</a><a href="/human-supervisor">Supervisor</a><a href="/logout">Sign out</a></nav>{% endif %}</header>
+<main>{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}{% block body %}{% endblock %}</main>
+<footer>PRIVATE INSTANCE · FICTIONAL ROLEPLAY · YOUR BOUNDARIES ALWAYS OVERRIDE THE SYSTEM</footer></body></html>
