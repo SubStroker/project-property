@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>PROJECT PROPERTY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">P</span><div><strong>PROPERTY</strong><small>PERSONAL ACCOUNTABILITY SYSTEM</small></div></div>
+      <div class="top-right"><span class="local-pill"><i></i> LOCAL MODE</span><button class="ghost" id="exportBtn">Export data</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">PRIVATE INSTANCE / USER CONTROLLED</div>
+        <h1>Standards are<br><em>not optional.</em></h1>
+        <p>A private, browser-based accountability dashboard. Your tasks and settings stay in this browser on this device.</p>
+        <div class="hero-meta"><span>01 / COMMAND</span><span>02 / EXECUTION</span><span>03 / REVIEW</span></div>
+      </section>
+
+      <section class="notice">
+        <strong>LOCAL-ONLY STORAGE</strong>
+        <span>Your data is saved in this browser, not in an online account. Anyone using this browser profile may be able to access it. Export backups regularly; clearing browser data can erase it.</span>
+      </section>
+
+      <section class="grid">
+        <article class="panel profile-panel">
+          <div class="panel-head"><div><span class="eyebrow">CONTROL PROFILE</span><h2>Operating parameters</h2></div><span class="status">ACTIVE</span></div>
+          <label>Display title<input id="displayName" maxlength="40" placeholder="e.g. Operative 07"></label>
+          <div class="two">
+            <label>Tasks per day<select id="taskLimit"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+            <label>Review window<select id="window"><option value="morning">Morning</option><option value="day" selected>During the day</option><option value="evening">Evening</option><option value="any">Any time</option></select></label>
+          </div>
+          <label>Personal boundaries<textarea id="boundaries" rows="3" placeholder="Write what is off-limits. Keep this clear and specific."></textarea></label>
+          <label>Available equipment / resources<textarea id="inventory" rows="2" placeholder="Optional notes. Do not use this to plan risky or painful activities."></textarea></label>
+          <button class="primary" id="saveSettings">Save parameters</button>
+          <p class="muted small" id="settingsSaved" aria-live="polite"></p>
+        </article>
+
+        <article class="panel task-panel">
+          <div class="panel-head"><div><span class="eyebrow">TASK CONTROL</span><h2>Current assignments</h2></div><span class="count" id="taskCount">0 / 3</span></div>
+          <div class="task-entry">
+            <label for="taskInput">Add an assignment</label>
+            <div class="entry-row"><input id="taskInput" maxlength="120" placeholder="e.g. Tidy the desk for 10 minutes"><button class="primary" id="addTask">Add</button></div>
+          </div>
+          <div class="task-actions"><button class="secondary" id="generateTask">Assign a suggested task</button><button class="ghost" id="clearDone">Clear completed</button></div>
+          <div id="taskList" class="task-list"><div class="empty">No assignments yet. Add one or request a suggested task.</div></div>
+        </article>
+
+        <article class="panel review-panel">
+          <div class="panel-head"><div><span class="eyebrow">SUBMISSION DESK</span><h2>Completion note</h2></div><span class="status muted-status">SELF-REVIEW</span></div>
+          <label>Choose an assignment<select id="reviewTask"><option value="">Select a task</option></select></label>
+          <label>What did you complete?<textarea id="evidence" rows="4" placeholder="Write a brief factual completion note. Do not submit intimate images or sensitive personal information."></textarea></label>
+          <button class="primary" id="submitReview">Record completion note</button>
+          <p class="muted small" id="reviewMessage" aria-live="polite">Notes are stored only in this browser.</p>
+          <div class="history-head"><span class="eyebrow">RECENT ACTIVITY</span><button class="text-button" id="clearHistory">Clear history</button></div>
+          <div id="history" class="history"><div class="empty">No activity recorded.</div></div>
+        </article>
+
+        <article class="panel protocol-panel">
+          <div class="panel-head"><div><span class="eyebrow">HOUSE RULES</span><h2>Safety protocol</h2></div></div>
+          <ul class="rules">
+            <li>Participation is voluntary. You can pause or stop at any time.</li>
+            <li>Assignments must be lawful, safe, reversible, and within your stated limits.</li>
+            <li>No physical punishment, pain, restraint, deprivation, humiliation involving others, blackmail, or coercion.</li>
+            <li>Never use this app to store passwords, identity documents, intimate images, or medical details.</li>
+            <li>This is a self-accountability tool, not a human supervisor or an AI authority.</li>
+          </ul>
+          <button class="danger-outline" id="resetAll">Reset this browser's app data</button>
+        </article>
+      </section>
+      <footer>PROJECT PROPERTY <span>LOCAL BUILD · NO SERVER · NO ACCOUNT</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,35 +1,32 @@
-# PROJECT PROPERTY — private accountability app
+# PROJECT PROPERTY — GitHub Pages edition
 
-A starter Flask web app with private accounts, randomized task assignment, written evidence submission, optional AI review, and configurable boundaries. The visual language is modern corporate / executive compliance.
+This edition is a static, local-only accountability dashboard. It does not use Flask, a server, a database service, or paid APIs.
 
-## Run locally
-1. Install Python 3.10+.
-2. `python -m venv .venv` and activate it.
-3. `pip install -r requirements.txt`
-4. Set a strong `SECRET_KEY`.
-5. Optional: set `OPENAI_API_KEY` for AI text review.
-6. `python app.py`, then visit http://localhost:5000.
+## Publish it free with GitHub Pages
 
-Without an API key, submissions are saved for manual review; the app does not pretend AI checked them.
+1. Download and extract this ZIP.
+2. Open your GitHub repository in a browser.
+3. Choose **Add file → Upload files**.
+4. Upload `index.html`, `style.css`, `app.js`, and this `README.md` directly into the repository's top level (not inside another nested folder).
+5. Commit the upload.
+6. In the repository, open **Settings → Pages**.
+7. Under **Build and deployment**, choose **Deploy from a branch**.
+8. Select branch `main` and folder `/ (root)`, then click **Save**.
+9. Wait a minute or two. GitHub will show your Pages address in the Pages settings.
 
-## Deploy
-Push this folder to a private GitHub repository and create a Render Web Service using the included `render.yaml`. Set `OPENAI_API_KEY` in Render's environment settings. Keep the persistent disk enabled for SQLite. Use a unique, high-entropy `SECRET_KEY`.
+## Important privacy and storage limits
 
-## Current scope
-- Private username/password login (password hashes; session cookie).
-- Server-side random task scheduling and deadline tracking.
-- Written evidence only; no intimate-image collection.
-- Optional AI review of ordinary task evidence.
-- Boundary and personal-inventory notes.
-- Supervisor page placeholder; no shareable access link yet.
+- Tasks, settings, and notes are stored in the browser's `localStorage` on the device where you use the app.
+- There is no online login, no synchronisation between devices, and no server-side supervisor.
+- Anyone with access to the same browser profile may be able to open the app and inspect its data. A private GitHub repository does **not** make a published GitHub Pages website private.
+- Clearing browser data can erase the saved app data. Use **Export data** to make backups.
+- Do not store passwords, identity documents, intimate images, medical details, or other highly sensitive information.
+- This is a self-accountability tool. It does not enforce tasks or verify evidence independently.
 
-## Important production hardening before public use
-This is an MVP starter, not a security-audited service. Before storing sensitive information or inviting anyone:
-- Add CSRF protection, login rate limiting, email/account recovery, secure cookie settings, database backups, and monitoring.
-- Use managed Postgres rather than SQLite if scaling beyond one instance.
-- Add a proper timezone setting (current schedule and displayed deadlines use UTC).
-- Implement supervisor access with expiring, single-use invitation tokens, reviewer-only permissions, and revocation.
-- Add data export/deletion and retention controls.
-- Keep tasks and consequences voluntary, reversible, and non-injurious. The AI reviewer is fallible and must not be used for safety-critical verification.
+## Safety
 
-The app deliberately does not automate physical punishments, sexual instructions, restraint, deprivation, coercion, blackmail, or non-consensual scenarios. You can stop using it at any time.
+Use only lawful, safe, reversible tasks. Do not use the app to plan physical punishment, pain, restraint, deprivation, coercion, blackmail, or activities involving non-consenting people. Stop any activity that feels unsafe.
+
+## Custom domain
+
+Not required. GitHub Pages provides a free `github.io` address.
